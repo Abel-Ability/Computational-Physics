@@ -172,7 +172,9 @@ plt.show = _show_plot
     try {
       await loadPyodideIfNeeded();
       state.started = true;
-      state.currentWeek = Object.keys(window.EXERCISES)[0];
+      const wparam = new URLSearchParams(window.location.search).get('week');
+      const wkey = wparam ? ('week' + wparam) : null;
+      state.currentWeek = (wkey && window.EXERCISES[wkey]) ? wkey : Object.keys(window.EXERCISES)[0];
       render();
     } catch (e) {
       app.innerHTML = '<p style="color:#dc2626">Failed to load Python: ' + e.message + '</p>';
@@ -216,11 +218,13 @@ plt.show = _show_plot
       state.sliderVals[ex.id] = sliderVals;
     }
 
+    const gated = (ex.type === 'predict' || ex.type === 'race');
+
     // prediction
     const predWrap = el('div', { class: 'prediction' });
     const predInput = el('input', { type: 'text', placeholder: ex.predictPrompt || 'Predict the output' });
     const predBtn = el('button', { class: 'btn secondary', text: 'Submit prediction' });
-    let predictionSubmitted = false;
+    let predictionSubmitted = !gated;
     predBtn.addEventListener('click', () => {
       if (!predInput.value.trim()) { alert('Please enter a prediction first.'); return; }
       predictionSubmitted = true;
@@ -232,11 +236,10 @@ plt.show = _show_plot
     });
     predWrap.appendChild(predInput);
     predWrap.appendChild(predBtn);
-    card.appendChild(predWrap);
+    if (gated) card.appendChild(predWrap);
 
     // buttons
     const btnRow = el('div', { class: 'row' });
-    const gated = (ex.type === 'predict' || ex.type === 'race');
     const runBtn = el('button', { class: 'btn primary', text: 'Run', disabled: gated });
     const hintBtn = el('button', { class: 'btn secondary', text: 'Hint' });
     const solBtn = el('button', { class: 'btn secondary', text: 'Show solution' });
@@ -278,7 +281,7 @@ plt.show = _show_plot
     });
 
     runBtn.addEventListener('click', async () => {
-      if (!predictionSubmitted) { alert('Submit a prediction first.'); return; }
+      if (gated && !predictionSubmitted) { alert('Submit a prediction first.'); return; }
       runBtn.disabled = true;
       output.textContent = 'Running...';
       // inject slider values
