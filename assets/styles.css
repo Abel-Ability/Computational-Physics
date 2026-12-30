@@ -52,3 +52,8 @@ h2 { margin-top: 0; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .foot { text-align: center; padding: 16px; font-size: 12px; color: var(--muted); }
 .foot a { color: var(--primary); }
+
+.explain { margin-top: 10px; }
+.explain summary { cursor: pointer; font-weight: 600; }
+.explain pre { margin: 10px 0 2px; white-space: pre-wrap; font-size: 13px; }
+.explain p { margin: 0; font-size: 14px; }

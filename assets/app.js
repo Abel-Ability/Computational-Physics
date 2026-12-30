@@ -255,6 +255,27 @@ plt.show = _show_plot
     const output = el('div', { class: 'output', text: 'Output will appear here.' });
     card.appendChild(output);
 
+    const locked = (ex.type === 'fill' || ex.type === 'fix');
+    const panel = el('details', { class: 'explain' });
+    panel.appendChild(el('summary', { text: 'Explain this code' }));
+    const body = el('div');
+    panel.appendChild(body);
+    card.appendChild(panel);
+    function fillExplain(open) {
+      body.innerHTML = '';
+      if (!open) {
+        body.appendChild(el('p', { text: 'Click "Show solution" to unlock the explanation.' }));
+        return;
+      }
+      const src = locked ? ex.solution : originalCode;
+      const notes = window.EXPLANATIONS[ex.id].trim().split('\n');
+      src.split('\n').filter(l => l.trim() && !l.trim().startsWith('#')).forEach((line, i) => {
+        body.appendChild(el('pre', { text: line }));
+        body.appendChild(el('p', { text: notes[i] || '' }));
+      });
+    }
+    fillExplain(!locked);
+
     let hintIndex = 0;
     hintBtn.addEventListener('click', () => {
       const hints = ex.hints || [];
@@ -268,6 +289,7 @@ plt.show = _show_plot
     });
     solBtn.addEventListener('click', () => {
       textarea.value = ex.solution || originalCode;
+      fillExplain(true);
     });
     resetBtn.addEventListener('click', () => {
       textarea.value = originalCode;
@@ -278,6 +300,7 @@ plt.show = _show_plot
       output.textContent = 'Output will appear here.';
       hintsDiv.innerHTML = '';
       hintIndex = 0;
+      fillExplain(!locked);
     });
 
     runBtn.addEventListener('click', async () => {

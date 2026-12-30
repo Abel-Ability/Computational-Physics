@@ -195,22 +195,22 @@ print("root approx:", m)
     return x*x - 2
 
 def bisect(a,b,tol=1e-8):
-    it=0
-    while b-a > tol:
+    it=0; m=a
+    while abs(f(m)) > tol:
         m=(a+b)/2
         if f(a)*f(m)<0: b=m
         else: a=m
         it+=1
-    return (a+b)/2, it
+    return m, it
 
 def falsepos(a,b,tol=1e-8):
-    it=0
-    while b-a > tol:
+    it=0; m=a
+    while abs(f(m)) > tol:
         m = a - f(a)*(b-a)/(f(b)-f(a))
         if f(a)*f(m)<0: b=m
         else: a=m
         it+=1
-    return (a+b)/2, it
+    return m, it
 
 print("bisection:", bisect(1.0,2.0))
 print("falsepos: ", falsepos(1.0,2.0))

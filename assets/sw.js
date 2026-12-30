@@ -1,10 +1,11 @@
-const CACHE = 'cp-practice-v1';
+const CACHE = 'cp-practice-v2';
 const ASSETS = [
   './',
   './index.html',
   './assets/styles.css',
   './assets/app.js',
   './assets/exercises.js',
+  './assets/explanations.js',
   './assets/manifest.json'
 ];
 self.addEventListener('install', (e) => {
