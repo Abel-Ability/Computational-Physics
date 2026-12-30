@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Computational Physics Practice</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐍</text></svg>">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="manifest" href="assets/manifest.json" />
+  <meta name="theme-color" content="#4f46e5" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Computational Physics Practice</h1>
+    <div class="progress">
+      <span id="points">0 pts</span>
+      <span id="badges"></span>
+    </div>
+  </header>
+
+  <nav class="weeks" id="weekNav"></nav>
+
+  <main id="app" class="app">
+    <section class="intro">
+      <h2>Welcome</h2>
+      <p>Practice Python in your browser. No install. No login. Tap Start to load Python.</p>
+      <button id="startBtn" class="primary">Start practice</button>
+      <p class="small">First load downloads Python (about 8 MB). Plotting loads only when needed.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a id="fullscreenLink" href="#" target="_blank" rel="noopener">Open full screen</a>
+  </footer>
+
+  <script src="assets/exercises.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
